@@ -25,15 +25,6 @@ const links = [
     href: profile.github,
     icon: <BrandMark path={gitHubMark} />,
   },
-  {
-    label: "Fiverr",
-    href: profile.fiverr,
-    icon: (
-      <span aria-hidden className="text-base leading-none font-bold tracking-tighter">
-        fi
-      </span>
-    ),
-  },
 ];
 
 export function SocialLinks() {

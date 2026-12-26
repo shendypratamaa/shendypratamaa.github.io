@@ -41,7 +41,6 @@ export const profile = {
   ],
   linkedin: "https://www.linkedin.com/in/shendypratamaa",
   github: "https://github.com/shendypratamaa",
-  fiverr: "https://www.fiverr.com/shendypratamaa",
 } as const;
 
 export const about = [

@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  BriefcaseIcon,
   CopyIcon,
   CodeXmlIcon,
   FolderIcon,
@@ -111,10 +110,6 @@ export function CommandMenu() {
               <CommandItem onSelect={() => run(() => window.location.assign(profile.github))}>
                 <CodeXmlIcon />
                 Open GitHub
-              </CommandItem>
-              <CommandItem onSelect={() => run(() => window.location.assign(profile.fiverr))}>
-                <BriefcaseIcon />
-                Open Fiverr
               </CommandItem>
             </CommandGroup>
             <CommandGroup heading="Settings">

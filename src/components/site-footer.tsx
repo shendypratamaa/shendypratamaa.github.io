@@ -32,9 +32,6 @@ export function SiteFooter() {
             <a href={profile.github} className={linkClass}>
               GitHub
             </a>
-            <a href={profile.fiverr} className={linkClass}>
-              Fiverr
-            </a>
           </Fact>
           <Fact label="Based in">{profile.location}</Fact>
         </dl>
