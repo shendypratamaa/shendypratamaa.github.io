@@ -27,3 +27,10 @@ python3 scripts/portraits.py photo.jpg mask.png src/assets
 ```
 
 The crop positions in `portraits.py` fit the current photo.
+
+To redraw the preview image shown when the site is shared (needs Google Chrome):
+
+```sh
+pnpm build
+node scripts/share-image.mjs
+```

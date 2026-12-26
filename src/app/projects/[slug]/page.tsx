@@ -60,8 +60,7 @@ function ResponsivePanel({ visual }: { visual: Extract<ProjectVisual, { kind: "s
         ))}
       </div>
       <p className="border-t px-4 py-3 text-sm leading-relaxed text-muted-foreground">
-        The sidebar becomes a menu on phones, the totals move into two columns, and the table keeps only the
-        columns that fit.
+        {visual.responsiveNote}
       </p>
     </Panel>
   );
