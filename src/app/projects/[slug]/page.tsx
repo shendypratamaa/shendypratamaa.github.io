@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Illustration } from "@/components/illustrations";
 import { Band, Panel, Tags } from "@/components/panel";
 import { DeviceShot, ThemedShot } from "@/components/theme";
 import { buttonVariants } from "@/components/ui/button";
@@ -28,14 +27,17 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 }
 
 function Gallery({ visual }: { visual: ProjectVisual }) {
-  if (visual.kind === "illustration") {
+  if (visual.kind === "sample") {
     return (
       <figure className="rule-top">
-        <div className="aspect-[16/10]">
-          <Illustration name={visual.name} />
+        <div className="hatch p-4">
+          <ThemedShot shot={visual.desktop} className="border" />
         </div>
         <figcaption className="border-t px-4 py-3 text-sm text-muted-foreground">
-          A drawing, not a screenshot. The real screens are confidential.
+          This screen is from my own sample project, not from a client. The real screens are confidential.{" "}
+          <a href={visual.demo} className="text-foreground underline underline-offset-4">
+            Try the sample
+          </a>
         </figcaption>
       </figure>
     );

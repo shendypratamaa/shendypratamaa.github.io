@@ -14,16 +14,20 @@ import chatTableDark from "@/assets/chat-table-dark.webp";
 import chatTableLight from "@/assets/chat-table-light.webp";
 import chatTabletDark from "@/assets/chat-tablet-dark.webp";
 import chatTabletLight from "@/assets/chat-tablet-light.webp";
-import ordersDark from "@/assets/store-orders-dark.webp";
-import ordersLight from "@/assets/store-orders-light.webp";
-import phoneOrdersDark from "@/assets/store-phone-orders-dark.webp";
-import phoneOrdersLight from "@/assets/store-phone-orders-light.webp";
-import phoneSalesDark from "@/assets/store-phone-sales-dark.webp";
-import phoneSalesLight from "@/assets/store-phone-sales-light.webp";
-import salesDark from "@/assets/store-sales-dark.webp";
-import salesLight from "@/assets/store-sales-light.webp";
-import tabletOrdersDark from "@/assets/store-tablet-orders-dark.webp";
-import tabletOrdersLight from "@/assets/store-tablet-orders-light.webp";
+import dashboardAnalyticsDark from "@/assets/dashboard-analytics-dark.webp";
+import dashboardAnalyticsLight from "@/assets/dashboard-analytics-light.webp";
+import dashboardAndonDark from "@/assets/dashboard-andon-dark.webp";
+import dashboardAndonLight from "@/assets/dashboard-andon-light.webp";
+import dashboardOrdersDark from "@/assets/dashboard-orders-dark.webp";
+import dashboardOrdersLight from "@/assets/dashboard-orders-light.webp";
+import dashboardPhoneAndonDark from "@/assets/dashboard-phone-andon-dark.webp";
+import dashboardPhoneAndonLight from "@/assets/dashboard-phone-andon-light.webp";
+import dashboardPhoneSalesDark from "@/assets/dashboard-phone-sales-dark.webp";
+import dashboardPhoneSalesLight from "@/assets/dashboard-phone-sales-light.webp";
+import dashboardSalesDark from "@/assets/dashboard-sales-dark.webp";
+import dashboardSalesLight from "@/assets/dashboard-sales-light.webp";
+import dashboardTabletAnalyticsDark from "@/assets/dashboard-tablet-analytics-dark.webp";
+import dashboardTabletAnalyticsLight from "@/assets/dashboard-tablet-analytics-light.webp";
 
 export const profile = {
   name: "Shendy Pratama",
@@ -70,7 +74,7 @@ export const clients = [
 
 export type Shot = { light: StaticImageData; dark: StaticImageData; alt: string };
 
-/** Client work has no screenshots here, so it is shown with an illustration. */
+/** Client screens are confidential, so client work is shown with a screen from a sample project. */
 export type ProjectVisual =
   | {
       kind: "screenshots";
@@ -80,7 +84,7 @@ export type ProjectVisual =
       /** What changes on tablets and phones. */
       responsiveNote: string;
     }
-  | { kind: "illustration"; name: "andon" };
+  | { kind: "sample"; desktop: Shot; phone: Shot; demo: string };
 
 export type Project = {
   slug: string;
@@ -96,13 +100,25 @@ export type Project = {
   links: readonly { label: string; href: string }[];
 };
 
+const andonDesktop: Shot = {
+  light: dashboardAndonLight,
+  dark: dashboardAndonDark,
+  alt: "Andon dashboard with open calls and six production lines, one of them stopped",
+};
+
+const andonPhone: Shot = {
+  light: dashboardPhoneAndonLight,
+  dark: dashboardPhoneAndonDark,
+  alt: "Andon dashboard on a phone, with the open calls first",
+};
+
 export const projects: readonly Project[] = [
   {
-    slug: "store-sales-dashboard",
-    title: "Store sales dashboard",
-    summary: "A sales and orders dashboard for a made-up bike bag shop. Try the live demo or read the code.",
+    slug: "dashboards",
+    title: "Dashboards",
+    summary: "Four dashboards for one made-up company: store sales, orders, website analytics and Andon monitoring.",
     description:
-      "A sales dashboard for a made-up online shop, built to show how I work. The shop, its customers and all numbers are invented.",
+      "A set of dashboards for a made-up reseller of Apple products, from its shop and website to its repair workshop. I built it to show how I work. The company, its customers and all numbers are invented, and the project is not connected to Apple.",
     role: "Personal sample project",
     period: "Dec 2026",
     stack: [
@@ -115,43 +131,52 @@ export const projects: readonly Project[] = [
       "React Hook Form",
       "Zod",
       "Vitest",
+      "React Testing Library",
     ],
     visual: {
       kind: "screenshots",
       desktop: [
-        { light: salesLight, dark: salesDark, alt: "Sales page with totals, a daily chart and best sellers" },
         {
-          light: ordersLight,
-          dark: ordersDark,
-          alt: "Orders page with totals, status tabs, search and a table",
+          light: dashboardSalesLight,
+          dark: dashboardSalesDark,
+          alt: "Store sales dashboard with four totals, a trend chart and the orders to ship",
         },
+        {
+          light: dashboardOrdersLight,
+          dark: dashboardOrdersDark,
+          alt: "Orders dashboard with a table and the chosen order beside it",
+        },
+        {
+          light: dashboardAnalyticsLight,
+          dark: dashboardAnalyticsDark,
+          alt: "Analytics dashboard with a device donut and a stacked bar chart of visitors",
+        },
+        andonDesktop,
       ],
       tablet: {
-        light: tabletOrdersLight,
-        dark: tabletOrdersDark,
-        alt: "Orders page on a tablet, with fewer table columns",
+        light: dashboardTabletAnalyticsLight,
+        dark: dashboardTabletAnalyticsDark,
+        alt: "Analytics dashboard on a tablet, with the cards below each other",
       },
       phone: [
         {
-          light: phoneSalesLight,
-          dark: phoneSalesDark,
-          alt: "Sales page on a phone, with the totals in two columns",
+          light: dashboardPhoneSalesLight,
+          dark: dashboardPhoneSalesDark,
+          alt: "Store sales dashboard on a phone, with the totals in one column",
         },
-        {
-          light: phoneOrdersLight,
-          dark: phoneOrdersDark,
-          alt: "Orders page on a phone, with a shorter table",
-        },
+        andonPhone,
       ],
       responsiveNote:
-        "The sidebar becomes a menu on phones, the totals move into two columns, and the table keeps only the columns that fit.",
+        "The sidebar becomes a menu on phones, the cards move into one column, and the tables keep only the columns that fit.",
     },
     work: [
-      "Summary cards, chart, best sellers and channel split that update together when you change the period or channel",
-      "Orders page with status tabs, search, a channel filter, sorting and CSV export",
-      "Shipping form for waiting orders, with clear error messages",
-      "Layouts for phones, tablets and desktops, in light and dark mode",
-      "Shimmer placeholders that match the loaded page, so nothing jumps",
+      "Store sales: totals, trend chart, recent orders and channels that update together when you change the period or channel",
+      "Orders: status tabs, search, sorting and CSV export, with a form to ship the chosen order",
+      "Analytics: visitors, page views, bounce rate and average visit in one chart, plus the steps to an order",
+      "Andon monitoring: open calls with running timers, and the state of every production line and station",
+      "Filters kept in the address, so a shared link shows the same view",
+      "Shimmer placeholders while data loads, and a button to try again when it fails",
+      "Layouts for phones, tablets and large monitors, in light and dark mode",
       "Automated tests with Vitest and React Testing Library",
     ],
     outcome: {
@@ -223,7 +248,12 @@ export const projects: readonly Project[] = [
     role: "Frontend Developer",
     period: "May 2023 - Jun 2024",
     stack: ["React.js 18", "Socket.IO", "Tailwind CSS", "React Hook Form"],
-    visual: { kind: "illustration", name: "andon" },
+    visual: {
+      kind: "sample",
+      desktop: andonDesktop,
+      phone: andonPhone,
+      demo: "https://shendypratamaa.github.io/list-of-dashboards/andon/",
+    },
     work: [
       "Built real-time Andon production monitoring systems and dashboards with Socket.IO",
       "Developed and maintained dashboards and web administration portals",
@@ -394,6 +424,6 @@ export const faqs = [
   {
     question: "Can I see code from your client work?",
     answer:
-      "Client code and screenshots are confidential, so the client project here uses a drawing. The store sales dashboard and the AI chat are my own, and their code is public.",
+      "Client code and screenshots are confidential, so the client project here shows a screen from my own sample dashboards. The dashboards and the AI chat are my own, and their code is public.",
   },
 ] as const;

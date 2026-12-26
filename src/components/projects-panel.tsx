@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { Illustration } from "@/components/illustrations";
 import { Panel } from "@/components/panel";
 import { DeviceShot, ThemedShot } from "@/components/theme";
 import { type Project, projects } from "@/lib/content";
@@ -10,6 +9,8 @@ type ProjectCardProps = { project: Project; wide: boolean; className?: string };
 
 function ProjectCard({ project, wide, className }: ProjectCardProps) {
   const { slug, title, summary, visual } = project;
+  const { desktop, phone } =
+    visual.kind === "sample" ? visual : { desktop: visual.desktop[0], phone: visual.phone[0] };
 
   return (
     <li
@@ -19,26 +20,25 @@ function ProjectCard({ project, wide, className }: ProjectCardProps) {
       )}
     >
       <div className="overflow-hidden border bg-background">
-        {visual.kind === "screenshots" ? (
-          <div
-            className={cn(
-              "hatch relative px-4 pt-4",
-              wide ? "sm:px-10 sm:pt-10" : "sm:flex sm:aspect-[4/3] sm:items-end sm:pt-0",
-            )}
-          >
-            <div className="aspect-[16/9] w-full overflow-hidden border border-b-0 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
-              <ThemedShot shot={visual.desktop[0]} />
-            </div>
-            <DeviceShot
-              shot={visual.phone[0]}
-              className="absolute right-2 -bottom-6 w-1/4 shadow-xl transition-transform duration-500 ease-out group-hover:-translate-y-4 sm:right-4 sm:-bottom-10 sm:w-[23%]"
-            />
+        <div
+          className={cn(
+            "hatch relative px-4 pt-4",
+            wide ? "sm:px-10 sm:pt-10" : "sm:flex sm:aspect-[4/3] sm:items-end sm:pt-0",
+          )}
+        >
+          {visual.kind === "sample" && (
+            <p className="mb-3 w-fit border bg-background px-2 py-0.5 text-xs text-muted-foreground sm:absolute sm:top-3 sm:left-4 sm:mb-0">
+              Screen from my sample project
+            </p>
+          )}
+          <div className="aspect-[16/9] w-full overflow-hidden border border-b-0 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+            <ThemedShot shot={desktop} />
           </div>
-        ) : (
-          <div className="aspect-[4/3]">
-            <Illustration name={visual.name} />
-          </div>
-        )}
+          <DeviceShot
+            shot={phone}
+            className="absolute right-2 -bottom-6 w-1/4 shadow-xl transition-transform duration-500 ease-out group-hover:-translate-y-4 sm:right-4 sm:-bottom-10 sm:w-[23%]"
+          />
+        </div>
       </div>
       <div className="flex flex-col gap-1 px-2 pt-4 pb-3">
         <h3 className="text-lg font-medium tracking-tight">
