@@ -6,7 +6,9 @@ import { DeviceShot, ThemedShot } from "@/components/theme";
 import { type Project, projects } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-function ProjectCard({ project, className }: { project: Project; className?: string }) {
+type ProjectCardProps = { project: Project; wide: boolean; className?: string };
+
+function ProjectCard({ project, wide, className }: ProjectCardProps) {
   const { slug, title, summary, visual } = project;
 
   return (
@@ -18,8 +20,13 @@ function ProjectCard({ project, className }: { project: Project; className?: str
     >
       <div className="overflow-hidden border bg-background">
         {visual.kind === "screenshots" ? (
-          <div className="hatch relative px-4 pt-4 sm:px-10 sm:pt-10">
-            <div className="aspect-[16/9] overflow-hidden border border-b-0 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+          <div
+            className={cn(
+              "hatch relative px-4 pt-4",
+              wide ? "sm:px-10 sm:pt-10" : "sm:flex sm:aspect-[4/3] sm:items-end sm:pt-0",
+            )}
+          >
+            <div className="aspect-[16/9] w-full overflow-hidden border border-b-0 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
               <ThemedShot shot={visual.desktop[0]} />
             </div>
             <DeviceShot
@@ -56,6 +63,7 @@ export function ProjectsPanel() {
           <ProjectCard
             key={project.slug}
             project={project}
+            wide={index === 0}
             className={cn(index === 0 ? "sm:col-span-2" : "border-t", index === 1 && "sm:border-r")}
           />
         ))}
