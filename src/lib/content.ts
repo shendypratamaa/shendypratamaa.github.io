@@ -1,0 +1,340 @@
+import type { StaticImageData } from "next/image";
+
+import ordersDark from "@/assets/store-orders-dark.webp";
+import ordersLight from "@/assets/store-orders-light.webp";
+import phoneOrdersDark from "@/assets/store-phone-orders-dark.webp";
+import phoneOrdersLight from "@/assets/store-phone-orders-light.webp";
+import phoneSalesDark from "@/assets/store-phone-sales-dark.webp";
+import phoneSalesLight from "@/assets/store-phone-sales-light.webp";
+import salesDark from "@/assets/store-sales-dark.webp";
+import salesLight from "@/assets/store-sales-light.webp";
+import tabletOrdersDark from "@/assets/store-tablet-orders-dark.webp";
+import tabletOrdersLight from "@/assets/store-tablet-orders-light.webp";
+
+export const profile = {
+  name: "Shendy Pratama",
+  title: "Senior Frontend Engineer",
+  email: "shendypratamaa@gmail.com",
+  location: "Bandung, Indonesia",
+  timeZone: "Asia/Jakarta",
+  languages: "Indonesian, English",
+  siteName: "shendy",
+  taglines: [
+    "I build web apps in React and Next.js.",
+    "Dashboards, admin portals, real-time screens.",
+    "From the first plan to the last test.",
+  ],
+  linkedin: "https://www.linkedin.com/in/shendypratamaa",
+  github: "https://github.com/shendypratamaa",
+  fiverr: "https://www.fiverr.com/shendypratamaa",
+} as const;
+
+export const about = [
+  "I'm a Senior Frontend Engineer with 5+ years of experience in React.js, Next.js and TypeScript.",
+  "I was a founding engineering team member at two US-based startups, building core product features from the ground up.",
+  "I take features from technical planning through testing, make front-end technical decisions and support teammates through code review.",
+] as const;
+
+export const sections = [
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "stack", label: "Stack" },
+  { id: "faq", label: "FAQ" },
+  { id: "contact", label: "Contact" },
+] as const;
+
+/** Clients from the resume, all delivered at PT Ragdalion Revolusi Industri. */
+export const clients = [
+  "Advics Manufacturing",
+  "Selamat Sempurna",
+  "Honda Precision Parts",
+  "Tenma Indonesia",
+  "Astra Otoparts",
+  "Pakoakuina",
+  "Astra Juoku",
+] as const;
+
+export type Shot = { light: StaticImageData; dark: StaticImageData; alt: string };
+
+/** Client work has no screenshots here, so it is shown with an illustration. */
+export type ProjectVisual =
+  | { kind: "screenshots"; desktop: readonly [Shot, ...Shot[]]; tablet: Shot; phone: readonly [Shot, Shot] }
+  | { kind: "illustration"; name: "andon" | "customs" };
+
+export type Project = {
+  slug: string;
+  title: string;
+  summary: string;
+  description: string;
+  role: string;
+  period: string;
+  stack: readonly string[];
+  visual: ProjectVisual;
+  work: readonly string[];
+  outcome: { title: string; text: string };
+  links: readonly { label: string; href: string }[];
+};
+
+export const projects: readonly Project[] = [
+  {
+    slug: "store-sales-dashboard",
+    title: "Store sales dashboard",
+    summary: "A sales and orders dashboard for a made-up bike bag shop. Try the live demo or read the code.",
+    description:
+      "A sales dashboard for a made-up online shop, built to show how I work. The shop, its customers and all numbers are invented.",
+    role: "Personal sample project",
+    period: "Dec 2026",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Recharts",
+      "TanStack Table",
+      "React Hook Form",
+      "Zod",
+      "Vitest",
+    ],
+    visual: {
+      kind: "screenshots",
+      desktop: [
+        { light: salesLight, dark: salesDark, alt: "Sales page with totals, a daily chart and best sellers" },
+        {
+          light: ordersLight,
+          dark: ordersDark,
+          alt: "Orders page with totals, status tabs, search and a table",
+        },
+      ],
+      tablet: {
+        light: tabletOrdersLight,
+        dark: tabletOrdersDark,
+        alt: "Orders page on a tablet, with fewer table columns",
+      },
+      phone: [
+        {
+          light: phoneSalesLight,
+          dark: phoneSalesDark,
+          alt: "Sales page on a phone, with the totals in two columns",
+        },
+        {
+          light: phoneOrdersLight,
+          dark: phoneOrdersDark,
+          alt: "Orders page on a phone, with a shorter table",
+        },
+      ],
+    },
+    work: [
+      "Summary cards, chart, best sellers and channel split that update together when you change the period or channel",
+      "Orders page with status tabs, search, a channel filter, sorting and CSV export",
+      "Shipping form for waiting orders, with clear error messages",
+      "Layouts for phones, tablets and desktops, in light and dark mode",
+      "Shimmer placeholders that match the loaded page, so nothing jumps",
+      "Automated tests with Vitest and React Testing Library",
+    ],
+    outcome: {
+      title: "Open for you to try",
+      text: "The demo runs in your browser and resets when you reload it. The full source code is on GitHub.",
+    },
+    links: [
+      { label: "Open live demo", href: "https://shendypratamaa.github.io/store-sales-dashboard/" },
+      { label: "Read the code", href: "https://github.com/shendypratamaa/store-sales-dashboard" },
+    ],
+  },
+  {
+    slug: "production-monitoring",
+    title: "Production monitoring",
+    summary: "Real-time Andon boards that show factory teams where a line needs help.",
+    description:
+      "Real-time Andon monitoring systems, dashboards and web administration portals for manufacturing clients, built at PT Ragdalion Revolusi Industri.",
+    role: "Frontend Developer",
+    period: "May 2023 - Jun 2024",
+    stack: ["React.js 18", "Socket.IO", "Tailwind CSS", "React Hook Form"],
+    visual: { kind: "illustration", name: "andon" },
+    work: [
+      "Built real-time Andon production monitoring systems and dashboards with Socket.IO",
+      "Developed and maintained dashboards and web administration portals",
+      "Applied OOP, DDD and MVVM standards to keep codebases consistent and maintainable",
+    ],
+    outcome: {
+      title: "Used by seven manufacturers",
+      text: "I delivered projects for seven manufacturing clients, helping production teams identify and respond to issues faster.",
+    },
+    links: [],
+  },
+  {
+    slug: "customs-service-portal",
+    title: "Customs service portal",
+    summary: "Portal CEISA 4.0 for Indonesia's Directorate General of Customs and Excise.",
+    description:
+      "Portal CEISA 4.0 is a customs service portal of Indonesia's Directorate General of Customs and Excise (Bea dan Cukai).",
+    role: "Frontend Developer",
+    period: "Feb 2022 - Feb 2023",
+    stack: ["React.js 16", "JavaScript", "REST APIs"],
+    visual: { kind: "illustration", name: "customs" },
+    work: [
+      "Delivered features across the web administration portal, dashboard, user authentication and access reset modules",
+      "Integrated new APIs and resolved UI defects",
+      "Rebuilt UI components to replace deprecated code and prevent breaking changes",
+    ],
+    outcome: {
+      title: "Fewer interface errors",
+      text: "New API integrations and resolved UI defects reduced interface errors and made the portal more stable.",
+    },
+    links: [],
+  },
+];
+
+export type Job = {
+  company: string;
+  mode: "Remote" | "On-site";
+  title: string;
+  period: string;
+  location: string;
+  points: readonly string[];
+  /** Only tools the resume names for this job. */
+  tags: readonly string[];
+};
+
+export const jobs: readonly Job[] = [
+  {
+    company: "Links AI",
+    title: "Senior Frontend Engineer",
+    period: "Apr 2025 - Present",
+    location: "San Ramon, California",
+    mode: "Remote",
+    points: [
+      "Build and scale core features of a financial and accounting platform from the ground up as a member of the founding engineering team, using Next.js, React.js, TypeScript, and GraphQL.",
+      "Take features from technical planning through implementation and testing, including reconciliation, trial balance, journal previews, posting schedules, and approvals.",
+      "Make front-end technical decisions and write technical plans for larger changes, such as multi-entity views and external system connections.",
+      "Review code, provide feedback, and support teammates in resolving technical issues.",
+      "Established shared table and filter components that replaced separate implementations and made list pages more consistent.",
+      "Simplified data source setup by replacing multiple setup screens with one guided, AI-assisted conversation.",
+      "Improved responsiveness by loading initial page data in parallel and removing a 2-4 second delay after approval decisions.",
+      "Made file uploads more reliable by letting users retry failed files without stopping the rest of the batch.",
+      "Write automated tests for key user flows, resolve defects, and refactor existing code to maintain quality.",
+      "Expand into backend development by contributing to GraphQL API features with Node.js, TypeScript, and PostgreSQL.",
+    ],
+    tags: ["Next.js", "React.js", "TypeScript", "GraphQL", "Node.js", "PostgreSQL"],
+  },
+  {
+    company: "Insightful Revenue",
+    title: "Front End / User Interface Engineer",
+    period: "Jul 2024 - Mar 2025",
+    location: "San Francisco, California",
+    mode: "Remote",
+    points: [
+      "Designed and developed customer-facing web applications as a founding engineering team member.",
+      "Built intuitive interfaces and reusable UI components that helped the team deliver new features faster.",
+      "Partnered with the product manager and engineers to analyze requirements and define system features.",
+      "Analyzed and refactored existing front-end code to improve performance and scalability.",
+      "Implemented automated testing procedures to improve software quality and reliability.",
+      "Delivered features, bug fixes, and maintenance updates in Agile sprints, and participated in code reviews.",
+    ],
+    tags: ["UI Components", "Refactoring", "Automated Testing", "Agile"],
+  },
+  {
+    company: "PT Ragdalion Revolusi Industri",
+    title: "Frontend Developer",
+    period: "May 2023 - Jun 2024",
+    location: "Bekasi, Indonesia",
+    mode: "On-site",
+    points: [
+      "Developed and maintained dashboards and web administration portals using React.js 18, Tailwind CSS, and React Hook Form.",
+      "Built real-time Andon production monitoring systems and dashboards with Socket.IO, helping production teams identify and respond to issues faster.",
+      "Applied OOP, DDD, and MVVM standards to keep codebases consistent and maintainable.",
+      "Delivered projects for seven manufacturing clients: PT Advics Manufacturing Indonesia, PT Selamat Sempurna Tbk, PT Honda Precision Parts Manufacturing Indonesia, PT Tenma Indonesia, PT Astra Otoparts, PT Pakoakuina, and PT Astra Juoku Indonesia.",
+    ],
+    tags: ["React.js 18", "Tailwind CSS", "React Hook Form", "Socket.IO", "DDD", "MVVM"],
+  },
+  {
+    company: "Directorate General of Customs and Excise (Bea dan Cukai)",
+    title: "Frontend Developer",
+    period: "Feb 2022 - Feb 2023",
+    location: "Jakarta, Indonesia",
+    mode: "On-site",
+    points: [
+      "Developed and maintained Portal CEISA 4.0, a customs service portal, using React.js 16.",
+      "Delivered features across the web administration portal, dashboard, user authentication, and access reset modules.",
+      "Integrated new APIs and resolved UI defects, reducing interface errors and improving portal stability.",
+      "Rebuilt UI components to replace deprecated code and prevent breaking changes.",
+    ],
+    tags: ["React.js 16", "API Integration", "User Authentication"],
+  },
+  {
+    company: "Freelance & Volunteer",
+    title: "Frontend Developer",
+    period: "Dec 2020 - Jan 2022",
+    location: "Bandung, Indonesia",
+    mode: "Remote",
+    points: [
+      "Built responsive websites, including projects for non-profit organizations, using HTML, CSS, JavaScript, React.js, and Next.js.",
+      "Translated design mockups into functional, user-friendly web pages in collaboration with designers and developers.",
+      "Managed source code and team collaboration with Git and GitHub.",
+    ],
+    tags: ["HTML", "CSS", "JavaScript", "React.js", "Next.js", "Git"],
+  },
+];
+
+export const skills = [
+  { group: "Languages", items: ["TypeScript", "JavaScript", "HTML", "CSS", "Sass/SCSS", "Bash"] },
+  {
+    group: "Frontend",
+    items: [
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "React Hook Form",
+      "Zod",
+      "Zustand",
+      "TanStack Table",
+      "Redux",
+      "Styled Components",
+      "BEM",
+    ],
+  },
+  { group: "APIs", items: ["GraphQL", "Apollo Client", "REST APIs", "Socket.IO", "Clerk"] },
+  { group: "Testing", items: ["Vitest", "React Testing Library"] },
+  { group: "Backend (foundational)", items: ["Node.js", "Express", "PostgreSQL", "Sequelize"] },
+  {
+    group: "Tools",
+    items: ["Git", "GitHub", "GitLab", "Figma", "Postman", "Jira", "Notion", "Neovim", "Linux"],
+  },
+] as const;
+
+export const education = {
+  degree: "Bachelor of Informatics Engineering",
+  school: "Universitas Pasundan, Bandung",
+  year: "2018",
+} as const;
+
+export const faqs = [
+  {
+    question: "What technologies do you work with?",
+    answer:
+      "Mostly React.js, Next.js, TypeScript and Tailwind CSS, with GraphQL or REST APIs. I test with Vitest and React Testing Library, and I contribute to Node.js and PostgreSQL backends.",
+  },
+  {
+    question: "Can you work in an existing codebase?",
+    answer:
+      "Yes. I can add features, fix bugs, refactor or speed up slow pages, and I follow the style your project already has.",
+  },
+  {
+    question: "Do you design the interface too?",
+    answer:
+      "No, I build from designs you provide. A finished Figma file works best, together with your images, fonts and text.",
+  },
+  {
+    question: "How does a project start?",
+    answer:
+      "Send me your goal, your current stack and your deadline. I reply with questions and a suggested first step before you commit to anything.",
+  },
+  {
+    question: "Can we work across time zones?",
+    answer: "Yes. I'm in Bandung, Indonesia (UTC+7), and I work remotely with teams in the United States.",
+  },
+  {
+    question: "Can I see code from your client work?",
+    answer:
+      "Client code and screenshots are confidential, so the client projects here use drawings. The store sales dashboard is my own, and its code is public.",
+  },
+] as const;
