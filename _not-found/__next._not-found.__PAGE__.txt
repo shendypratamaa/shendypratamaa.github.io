@@ -1,0 +1,29 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/3pwkq-9z1sspl.js"
+4:I[11014,["$3"],"default"]
+5:I[60489,["$3"],"default"]
+a:"/_next/static/chunks/1j6v-xovqy33g.js"
+b:"/_next/static/chunks/2k3s1eigfxa5e.js"
+c:"/_next/static/chunks/0ym3f6mujv45x.js"
+d:"/_next/static/chunks/09cdx8q4mney-.js"
+e:I[8928,["$a","$b","$c","$d"],""]
+f:I[99083,["$3"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[99083,["$3"],"$13"]
+15:"MetadataBoundary"
+16:I[99083,["$3"],"$15"]
+17:I[70059,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"flex flex-col items-start gap-5 px-4 py-24","children":[["$","h1",null,{"className":"text-4xl font-medium tracking-tight","children":"This page doesn't exist"}],["$","p",null,{"className":"text-muted-foreground","children":"The link may be old. You can start again from the home page."}],["$","$Le",null,{"href":"/","className":"group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 bg-primary text-primary-foreground hover:bg-primary/80 h-9 gap-2 px-4","children":"Go to home page"}]]}],null,["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$8"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Shendy Pratama, Senior Frontend Engineer"}],["$","meta","1",{"name":"description","content":"Senior Frontend Engineer with 5+ years of experience building web applications with React.js, Next.js and TypeScript."}],["$","link","2",{"rel":"canonical","href":"https://shendypratamaa.github.io/_not-found/"}],["$","meta","3",{"property":"og:title","content":"Shendy Pratama, Senior Frontend Engineer"}],["$","meta","4",{"property":"og:description","content":"Senior Frontend Engineer with 5+ years of experience building web applications with React.js, Next.js and TypeScript."}],["$","meta","5",{"property":"og:site_name","content":"Shendy Pratama"}],["$","meta","6",{"property":"og:locale","content":"en_US"}],["$","meta","7",{"property":"og:image","content":"https://shendypratamaa.github.io/opengraph-image.png?opengraph-image.1bb2mz82ggz2l.png"}],["$","meta","8",{"property":"og:image:type","content":"image/png"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"Shendy Pratama, Senior Frontend Engineer, with the name drawn in isometric block letters"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Shendy Pratama, Senior Frontend Engineer"}],["$","meta","15",{"name":"twitter:description","content":"Senior Frontend Engineer with 5+ years of experience building web applications with React.js, Next.js and TypeScript."}],["$","meta","16",{"name":"twitter:image","content":"https://shendypratamaa.github.io/opengraph-image.png?opengraph-image.1bb2mz82ggz2l.png"}],["$","meta","17",{"name":"twitter:image:alt","content":"Shendy Pratama, Senior Frontend Engineer, with the name drawn in isometric block letters"}],["$","meta","18",{"name":"twitter:image:type","content":"image/png"}],["$","meta","19",{"name":"twitter:image:width","content":"1200"}],["$","meta","20",{"name":"twitter:image:height","content":"630"}],["$","link","21",{"rel":"icon","href":"/icon.svg?icon.361nz3fn75t2u.svg","sizes":"any","type":"image/svg+xml"}],["$","link","22",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.227i56w1ui1n_.png","sizes":"180x180","type":"image/png"}],["$","$L17","23",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":null,"s":"$8"}},"u":"$@19","b":"qSkX9w8Qrf4C2c_xrepde"}
+11:null
+19:true
+8:300
+8:C
+6:"$undefined"
+18:"$undefined"
+12:"$undefined"
